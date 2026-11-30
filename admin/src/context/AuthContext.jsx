@@ -31,6 +31,9 @@ export const AuthProvider = ({ children }) => {
     try {
       const res = await authService.login({ email, password });
       if (res.data && res.data.success) {
+        if (res.data.token) {
+          localStorage.setItem('mk_admin_token', res.data.token);
+        }
         setAdmin(res.data.admin);
         return { success: true };
       }
@@ -49,6 +52,7 @@ export const AuthProvider = ({ children }) => {
     } catch {
       // ignore
     } finally {
+      localStorage.removeItem('mk_admin_token');
       setAdmin(null);
     }
   };

@@ -83,7 +83,12 @@ const PublicFooter = ({ profile, settings }) => {
               </li>
               <li>
                 <a
-                  href={import.meta.env.VITE_ADMIN_URL || 'http://localhost:5174/login'}
+                  href={
+                    import.meta.env.VITE_ADMIN_URL ||
+                    (import.meta.env.PROD
+                      ? 'https://manishadmin.netlify.app/login'
+                      : 'http://localhost:5174/login')
+                  }
                   target="_blank"
                   rel="noreferrer"
                   className="text-muted text-decoration-none"

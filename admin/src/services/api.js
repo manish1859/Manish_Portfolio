@@ -8,10 +8,20 @@ const api = axios.create({
   },
 });
 
+// Attach Bearer token if stored (ensures cross-domain Netlify -> Render auth works even if 3rd-party cookies are blocked)
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('mk_admin_token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
+      localStorage.removeItem('mk_admin_token');
       const currentPath = window.location.pathname;
       if (currentPath !== '/login') {
         window.location.href = '/login?sessionExpired=true';

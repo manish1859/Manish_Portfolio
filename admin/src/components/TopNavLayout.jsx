@@ -22,7 +22,9 @@ const TopNavLayout = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
 
-  const publicSiteUrl = import.meta.env.VITE_PUBLIC_SITE_URL || 'http://localhost:5173';
+  const publicSiteUrl =
+    import.meta.env.VITE_PUBLIC_SITE_URL ||
+    (import.meta.env.PROD ? 'https://manishsinghkushwah.netlify.app' : 'http://localhost:5173');
 
   const navItems = [
     { to: '/dashboard', label: 'Dashboard' },
