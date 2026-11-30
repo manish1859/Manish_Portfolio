@@ -1,0 +1,16 @@
+{
+  "name": "manish-portfolio",
+  "version": "1.0.0",
+  "description": "Production-Ready Dynamic Full Stack Developer Portfolio (Public Client, Standalone Admin Panel, Backend API)",
+  "scripts": {
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "admin": "npm run dev --prefix admin",
+    "seed": "npm run seed --prefix server",
+    "build:client": "npm run build --prefix client",
+    "build:admin": "npm run build --prefix admin"
+  },
+  "keywords": ["mern", "portfolio", "react", "node", "express", "mongodb"],
+  "author": "Manish Singh Kushwah",
+  "license": "MIT"
+}

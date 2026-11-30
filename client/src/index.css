@@ -1,0 +1,333 @@
+/* ==========================================================================
+   Manish Singh Kushwah Portfolio - Frosted Glass Pastel & Violet Theme
+   Cohesive with MK Studio Admin & inspired by modern SaaS Bento UIs
+   ========================================================================== */
+
+:root {
+  --primary: #7C3AED;
+  --primary-soft: #8B5CF6;
+  --primary-hover: #6D28D9;
+  --primary-light: #EDE9FE;
+  --primary-glow: rgba(124, 58, 237, 0.18);
+  --navy: #0F172A;
+  --navy-light: #1E293B;
+  --text-muted: #64748B;
+  --text-subtle: #94A3B8;
+  --bg-main: #EEF2F9;
+  --card-bg: rgba(255, 255, 255, 0.80);
+  --card-bg-hover: rgba(255, 255, 255, 0.96);
+  --border-color: rgba(255, 255, 255, 0.9);
+  --soft-border: rgba(226, 232, 240, 0.75);
+  --success: #10B981;
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --shadow-subtle: 0 4px 20px -4px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --shadow-card: 0 8px 28px -6px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.85);
+  --shadow-card-hover: 0 18px 36px -10px rgba(124, 58, 237, 0.16), 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--navy);
+  line-height: 1.6;
+  background-color: #EEF2F9;
+  background-image:
+    radial-gradient(at 8% 12%, rgba(244, 211, 206, 0.6) 0px, transparent 48%),
+    radial-gradient(at 90% 10%, rgba(214, 224, 248, 0.72) 0px, transparent 50%),
+    radial-gradient(at 80% 82%, rgba(196, 228, 238, 0.68) 0px, transparent 50%),
+    radial-gradient(at 15% 85%, rgba(235, 205, 218, 0.6) 0px, transparent 48%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+.text-primary {
+  color: var(--primary) !important;
+}
+
+.bg-main {
+  background-color: transparent !important;
+}
+
+/* ==========================================================================
+   Frosted Glass Cards & Sections
+   ========================================================================== */
+.card-clean {
+  background: var(--card-bg) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.card-clean:hover {
+  background: var(--card-bg-hover) !important;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.section-wrapper {
+  padding: 80px 0;
+}
+
+@media (max-width: 768px) {
+  .section-wrapper {
+    padding: 52px 0;
+  }
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(124, 58, 237, 0.18);
+  box-shadow: 0 2px 10px rgba(124, 58, 237, 0.08);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.section-title {
+  font-size: 2.35rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  line-height: 1.22;
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.85rem;
+  }
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  max-width: 640px;
+  margin: 0 auto 40px auto;
+}
+
+/* ==========================================================================
+   Buttons & Pill Controls
+   ========================================================================== */
+.btn-primary-modern {
+  background: linear-gradient(135deg, #7C3AED, #6D28D9);
+  border: none;
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 0.925rem;
+  padding: 11px 24px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.22s ease;
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.28);
+}
+
+.btn-primary-modern:hover {
+  background: linear-gradient(135deg, #6D28D9, #5B21B6);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(124, 58, 237, 0.36);
+}
+
+.btn-secondary-modern {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  color: var(--navy) !important;
+  font-weight: 600;
+  font-size: 0.925rem;
+  padding: 11px 24px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.22s ease;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.btn-secondary-modern:hover {
+  background: #ffffff;
+  color: var(--primary) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.icon-circle-glass {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.icon-circle-glass:hover {
+  background: #ffffff;
+  color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.16);
+}
+
+/* ==========================================================================
+   Glass Pill Navbar Styling
+   ========================================================================== */
+.public-navbar {
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+  transition: all 0.25s ease;
+}
+
+.pill-nav-wrap {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 9999px;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link-modern {
+  color: var(--text-muted) !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 7px 18px !important;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+}
+
+.nav-link-modern:hover {
+  color: var(--navy) !important;
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+.nav-link-modern.active {
+  color: var(--navy) !important;
+  background-color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+/* ==========================================================================
+   Striped Lavender Progress Bar (Matches Admin & Reference Theme)
+   ========================================================================== */
+.striped-progress-track {
+  height: 12px;
+  background: rgba(241, 245, 249, 0.9);
+  border-radius: 9999px;
+  overflow: hidden;
+  padding: 2px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.striped-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--primary-soft);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.26),
+    rgba(255, 255, 255, 0.26) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Badges & Tags
+   ========================================================================== */
+.badge-tech {
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #334155;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge-featured {
+  background: linear-gradient(135deg, #7C3AED, #6D28D9);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  letter-spacing: 0.03em;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.3);
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  margin-right: 4px;
+}
+
+/* Form Controls */
+.form-control, .form-select {
+  border-radius: 12px;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  background-color: rgba(255, 255, 255, 0.88);
+  font-size: 0.95rem;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary-soft);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.16);
+}
