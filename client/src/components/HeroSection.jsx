@@ -3,6 +3,7 @@ import { Container, Row, Col } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { FiDownload, FiArrowRight, FiGithub, FiLinkedin, FiMail, FiCheckCircle } from 'react-icons/fi';
 import { motion } from 'framer-motion';
+import { resolveAssetUrl } from '../services/api';
 
 const HeroSection = ({ profile }) => {
   const name = profile?.fullName || 'Manish Singh Kushwah';
@@ -10,11 +11,11 @@ const HeroSection = ({ profile }) => {
   const tagline =
     profile?.tagline ||
     'Building scalable web applications, robust REST APIs, and intuitive digital experiences.';
-  const resumeUrl = profile?.resumeUrl || '/Manish_Singh_Kushwah_Resume.pdf';
+  const resumeUrl = resolveAssetUrl(profile?.resumeUrl) || '/Manish_Singh_Kushwah_Resume.pdf';
   const github = profile?.socialLinks?.github || 'https://github.com/manishsinghkushwah';
   const linkedin = profile?.socialLinks?.linkedin || 'https://linkedin.com/in/manishsinghkushwah';
   const avatar =
-    profile?.avatar ||
+    resolveAssetUrl(profile?.avatar) ||
     'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';
 
   return (

@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { Navbar, Nav, Container } from 'react-bootstrap';
 import { Link, NavLink } from 'react-router-dom';
 import { FiArrowRight, FiDownload } from 'react-icons/fi';
+import { resolveAssetUrl } from '../services/api';
 
 const PublicNavbar = ({ profile }) => {
   const [scrolled, setScrolled] = useState(false);
-  const resumeUrl = profile?.resumeUrl || '/Manish_Singh_Kushwah_Resume.pdf';
+  const resumeUrl = resolveAssetUrl(profile?.resumeUrl) || '/Manish_Singh_Kushwah_Resume.pdf';
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);

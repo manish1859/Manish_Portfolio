@@ -3,14 +3,14 @@ import { useOutletContext, Link } from 'react-router-dom';
 import { Container, Row, Col, Card } from 'react-bootstrap';
 import { FiDownload, FiArrowRight, FiCheckCircle } from 'react-icons/fi';
 import ExperienceSection from '../components/ExperienceSection';
-import { experienceService } from '../services/api';
+import { experienceService, resolveAssetUrl } from '../services/api';
 
 const About = () => {
   const { profile } = useOutletContext();
   const [experience, setExperience] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const resumeUrl = profile?.resumeUrl || '/Manish_Singh_Kushwah_Resume.pdf';
+  const resumeUrl = resolveAssetUrl(profile?.resumeUrl) || '/Manish_Singh_Kushwah_Resume.pdf';
 
   useEffect(() => {
     const fetchExp = async () => {

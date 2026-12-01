@@ -12,7 +12,7 @@ import {
   FiChevronDown,
 } from 'react-icons/fi';
 import { useAuth } from '../context/AuthContext';
-import { messageService, profileService } from '../services/api';
+import { messageService, profileService, resolveAssetUrl } from '../services/api';
 
 const TopNavLayout = () => {
   const { admin, logout } = useAuth();
@@ -186,7 +186,7 @@ const TopNavLayout = () => {
                 >
                   {avatarUrl ? (
                     <img
-                      src={avatarUrl}
+                      src={resolveAssetUrl(avatarUrl)}
                       alt={admin?.name || 'Admin'}
                       className="w-100 h-100 object-fit-cover"
                       onError={(e) => {

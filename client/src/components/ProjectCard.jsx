@@ -2,6 +2,7 @@ import React from 'react';
 import { Card, Badge } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { FiExternalLink, FiGithub, FiArrowUpRight } from 'react-icons/fi';
+import { resolveAssetUrl } from '../services/api';
 
 const ProjectCard = ({ project }) => {
   const {
@@ -28,7 +29,7 @@ const ProjectCard = ({ project }) => {
         >
           <img
             src={
-              thumbnail ||
+              resolveAssetUrl(thumbnail) ||
               'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80'
             }
             alt={title}

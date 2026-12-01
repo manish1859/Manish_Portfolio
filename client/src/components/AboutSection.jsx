@@ -1,6 +1,7 @@
 import React from 'react';
 import { Container, Row, Col, Card } from 'react-bootstrap';
 import { FiDownload, FiAward, FiCode, FiLayers, FiBriefcase } from 'react-icons/fi';
+import { resolveAssetUrl } from '../services/api';
 
 const AboutSection = ({ profile }) => {
   const stats = profile?.stats || {
@@ -10,7 +11,7 @@ const AboutSection = ({ profile }) => {
     codeCommits: 650,
   };
 
-  const resumeUrl = profile?.resumeUrl || '/Manish_Singh_Kushwah_Resume.pdf';
+  const resumeUrl = resolveAssetUrl(profile?.resumeUrl) || '/Manish_Singh_Kushwah_Resume.pdf';
 
   return (
     <section className="section-wrapper" id="about">

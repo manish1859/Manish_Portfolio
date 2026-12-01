@@ -1,12 +1,28 @@
 import axios from 'axios';
 
+const PROD_BACKEND = 'https://manish-portfolio-gx2o.onrender.com';
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    (import.meta.env.PROD ? `${PROD_BACKEND}/api` : '/api'),
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
   },
 });
+
+export const resolveAssetUrl = (url) => {
+  if (!url) return '';
+  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:') || url.startsWith('blob:')) {
+    return url;
+  }
+  if (url.startsWith('/uploads/')) {
+    const base = (import.meta.env.VITE_API_URL || '').replace(/\/api\/?$/, '') || (import.meta.env.PROD ? PROD_BACKEND : '');
+    return `${base}${url}`;
+  }
+  return url;
+};
 
 // Attach Bearer token if stored (ensures cross-domain Netlify -> Render auth works even if 3rd-party cookies are blocked)
 api.interceptors.request.use((config) => {

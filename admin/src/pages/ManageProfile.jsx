@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Row, Col, Form, Button, Spinner, Alert } from 'react-bootstrap';
 import { FiSave, FiUploadCloud, FiLock, FiUser } from 'react-icons/fi';
-import { profileService, authService } from '../services/api';
+import { profileService, authService, resolveAssetUrl } from '../services/api';
 import ToastNotification from '../components/ToastNotification';
 
 const ManageProfile = () => {
@@ -269,7 +269,7 @@ const ManageProfile = () => {
                   style={{ width: '100px', height: '100px', backgroundColor: '#F1F5F9' }}
                 >
                   <img
-                    src={avatarFile ? URL.createObjectURL(avatarFile) : profile.avatar}
+                    src={avatarFile ? URL.createObjectURL(avatarFile) : resolveAssetUrl(profile.avatar)}
                     alt="Avatar Preview"
                     className="w-100 h-100 object-fit-cover"
                     onError={(e) => {

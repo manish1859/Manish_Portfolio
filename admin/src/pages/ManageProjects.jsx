@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Table, Button, Modal, Form, Row, Col, Spinner, InputGroup } from 'react-bootstrap';
 import { FiPlus, FiEdit2, FiTrash2, FiSearch } from 'react-icons/fi';
-import { projectService } from '../services/api';
+import { projectService, resolveAssetUrl } from '../services/api';
 import ConfirmModal from '../components/ConfirmModal';
 import ToastNotification from '../components/ToastNotification';
 
@@ -216,7 +216,7 @@ const ManageProjects = () => {
                     <td style={{ width: '70px' }}>
                       <div className="rounded-3 overflow-hidden border" style={{ width: '56px', height: '40px' }}>
                         <img
-                          src={p.thumbnail}
+                          src={resolveAssetUrl(p.thumbnail)}
                           alt={p.title}
                           className="w-100 h-100 object-fit-cover"
                           onError={(e) => {

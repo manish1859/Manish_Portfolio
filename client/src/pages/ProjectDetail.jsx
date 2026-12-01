@@ -10,7 +10,7 @@ import {
   FiTag,
   FiLayers,
 } from 'react-icons/fi';
-import { projectService } from '../services/api';
+import { projectService, resolveAssetUrl } from '../services/api';
 
 const ProjectDetail = () => {
   const { id } = useParams();
@@ -133,7 +133,7 @@ const ProjectDetail = () => {
         {/* Main Hero Image */}
         <div className="card-clean border overflow-hidden mb-5">
           <img
-            src={thumbnail}
+            src={resolveAssetUrl(thumbnail)}
             alt={title}
             className="w-100 object-fit-cover"
             style={{ maxHeight: '480px' }}
