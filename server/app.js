@@ -19,6 +19,7 @@ import settingsRoutes from './routes/settingsRoutes.js';
 
 // Middleware
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
+import { getDbStatus } from './config/db.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -88,10 +89,13 @@ app.use('/api/auth/login', loginLimiter);
 // Health check route
 app.get('/api/health', (req, res) => {
   const dbStates = ['disconnected', 'connected', 'connecting', 'disconnecting'];
+  const { lastDbError, lastMongoHost } = getDbStatus();
   res.status(200).json({
     status: 'online',
     database: dbStates[mongoose.connection.readyState] || 'unknown',
     hasMongoUri: Boolean(process.env.MONGO_URI || process.env.MONGODB_URI),
+    mongoHost: lastMongoHost,
+    dbError: lastDbError,
     timestamp: new Date().toISOString(),
     service: 'Manish Singh Kushwah Portfolio API',
   });
