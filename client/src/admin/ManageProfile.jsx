@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Row, Col, Card, Form, Button, Spinner, Alert } from 'react-bootstrap';
 import { FiSave, FiUploadCloud, FiLock, FiCheckCircle, FiUser } from 'react-icons/fi';
-import { profileService, authService } from '../services/api';
+import { profileService, authService, resolveAssetUrl } from '../services/api';
 import ToastNotification from '../components/ToastNotification';
 
 const ManageProfile = () => {
@@ -34,6 +34,7 @@ const ManageProfile = () => {
   });
 
   const [avatarFile, setAvatarFile] = useState(null);
+  const [avatarError, setAvatarError] = useState(false);
   const [resumeFile, setResumeFile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -381,18 +382,19 @@ const ManageProfile = () => {
               {/* Current Avatar Preview */}
               <div className="text-center mb-3">
                 <div
-                  className="rounded-circle overflow-hidden border shadow-sm mx-auto mb-2"
+                  className="rounded-circle overflow-hidden border shadow-sm mx-auto mb-2 d-flex align-items-center justify-content-center"
                   style={{ width: '110px', height: '110px', backgroundColor: '#F1F5F9' }}
                 >
-                  <img
-                    src={avatarFile ? URL.createObjectURL(avatarFile) : profile.avatar}
-                    alt="Profile Preview"
-                    className="w-100 h-100 object-fit-cover"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';
-                    }}
-                  />
+                  {avatarFile || (profile.avatar && !avatarError) ? (
+                    <img
+                      src={avatarFile ? URL.createObjectURL(avatarFile) : resolveAssetUrl(profile.avatar)}
+                      alt="Profile Preview"
+                      className="w-100 h-100 object-fit-cover"
+                      onError={() => setAvatarError(true)}
+                    />
+                  ) : (
+                    <FiUser size={40} className="text-muted" />
+                  )}
                 </div>
                 <Form.Group controlId="avatarUpload">
                   <Form.Label className="btn btn-sm btn-outline-primary mb-0" style={{ cursor: 'pointer' }}>
@@ -402,7 +404,10 @@ const ManageProfile = () => {
                       type="file"
                       accept="image/*"
                       hidden
-                      onChange={(e) => setAvatarFile(e.target.files[0])}
+                      onChange={(e) => {
+                        setAvatarFile(e.target.files[0]);
+                        setAvatarError(false);
+                      }}
                     />
                   </Form.Label>
                 </Form.Group>

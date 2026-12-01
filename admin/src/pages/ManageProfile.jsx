@@ -24,6 +24,7 @@ const ManageProfile = () => {
   });
 
   const [avatarFile, setAvatarFile] = useState(null);
+  const [avatarError, setAvatarError] = useState(false);
   const [resumeFile, setResumeFile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -265,23 +266,32 @@ const ManageProfile = () => {
               <h6 className="fw-bold text-navy mb-3">Avatar & Resume</h6>
               <div className="text-center mb-3">
                 <div
-                  className="rounded-circle overflow-hidden border border-2 border-white shadow-sm mx-auto mb-2"
+                  className="rounded-circle overflow-hidden border border-2 border-white shadow-sm mx-auto mb-2 d-flex align-items-center justify-content-center"
                   style={{ width: '100px', height: '100px', backgroundColor: '#F1F5F9' }}
                 >
-                  <img
-                    src={avatarFile ? URL.createObjectURL(avatarFile) : resolveAssetUrl(profile.avatar)}
-                    alt="Avatar Preview"
-                    className="w-100 h-100 object-fit-cover"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80';
-                    }}
-                  />
+                  {avatarFile || (profile.avatar && !avatarError) ? (
+                    <img
+                      src={avatarFile ? URL.createObjectURL(avatarFile) : resolveAssetUrl(profile.avatar)}
+                      alt="Avatar Preview"
+                      className="w-100 h-100 object-fit-cover"
+                      onError={() => setAvatarError(true)}
+                    />
+                  ) : (
+                    <FiUser size={36} className="text-muted" />
+                  )}
                 </div>
                 <Form.Label className="btn-pill-white py-1 px-3 small mb-0" style={{ cursor: 'pointer' }}>
                   <FiUploadCloud size={14} />
                   <span>Upload Photo</span>
-                  <input type="file" accept="image/*" hidden onChange={(e) => setAvatarFile(e.target.files[0])} />
+                  <input
+                    type="file"
+                    accept="image/*"
+                    hidden
+                    onChange={(e) => {
+                      setAvatarFile(e.target.files[0]);
+                      setAvatarError(false);
+                    }}
+                  />
                 </Form.Label>
               </div>
 

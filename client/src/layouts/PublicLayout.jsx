@@ -31,7 +31,7 @@ const PublicLayout = () => {
   return (
     <div className="d-flex flex-column min-vh-100">
       <PublicNavbar profile={profile} />
-      <main className="flex-grow-1">
+      <main className="flex-grow-1" style={{ position: 'relative', zIndex: 1 }}>
         <Outlet context={{ profile, settings }} />
       </main>
       <PublicFooter profile={profile} settings={settings} />
