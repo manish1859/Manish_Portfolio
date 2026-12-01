@@ -223,6 +223,7 @@ a:hover {
   -webkit-backdrop-filter: blur(24px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.8);
   transition: all 0.25s ease;
+  z-index: 1030 !important;
 }
 
 .pill-nav-wrap {

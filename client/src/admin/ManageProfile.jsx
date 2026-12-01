@@ -22,14 +22,14 @@ const ManageProfile = () => {
     socialLinks: {
       github: '',
       linkedin: '',
-      twitter: '',
-      leetcode: '',
+      // twitter: '',
+      // leetcode: '',
     },
     stats: {
-      yearsExperience: 2,
-      projectsCompleted: 15,
-      happyClients: 10,
-      codeCommits: 500,
+      yearsExperience: 0,
+      projectsCompleted: 0,
+      happyClients: 0,
+      codeCommits: 0,
     },
   });
 

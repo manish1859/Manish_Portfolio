@@ -191,7 +191,7 @@ const ProjectDetail = () => {
 
           {/* Sidebar Specs */}
           <Col lg={4}>
-            <Card className="card-clean border p-4 sticky-top" style={{ top: '90px' }}>
+            <Card className="card-clean border p-4 sticky-top" style={{ top: '90px', zIndex: 1 }}>
               <h5 className="fw-bold text-navy mb-3 d-flex align-items-center gap-2">
                 <FiLayers className="text-primary" size={18} />
                 <span>Technologies Used</span>
