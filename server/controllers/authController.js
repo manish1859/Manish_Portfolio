@@ -32,6 +32,54 @@ const sendTokenResponse = (admin, statusCode, res) => {
   });
 };
 
+// @desc    Register / Signup admin (API / Postman)
+// @route   POST /api/auth/signup  |  POST /api/auth/register
+// @access  Public (API only)
+export const signup = async (req, res) => {
+  const { name, email, password } = req.body;
+
+  if (!name || !email || !password) {
+    return res.status(400).json({
+      success: false,
+      message: 'Please provide name, email, and password.',
+    });
+  }
+
+  if (password.length < 6) {
+    return res.status(400).json({
+      success: false,
+      message: 'Password must be at least 6 characters long.',
+    });
+  }
+
+  try {
+    const normalizedEmail = email.trim().toLowerCase();
+    const existingAdmin = await Admin.findOne({ email: normalizedEmail });
+
+    if (existingAdmin) {
+      return res.status(400).json({
+        success: false,
+        message: 'An admin account with this email already exists.',
+      });
+    }
+
+    const admin = await Admin.create({
+      name: name.trim(),
+      email: normalizedEmail,
+      password,
+      role: 'admin',
+    });
+
+    sendTokenResponse(admin, 201, res);
+  } catch (error) {
+    console.error('Signup error:', error.message);
+    return res.status(500).json({
+      success: false,
+      message: error.message || 'Failed to register admin account.',
+    });
+  }
+};
+
 // @desc    Login admin
 // @route   POST /api/auth/login
 // @access  Public
