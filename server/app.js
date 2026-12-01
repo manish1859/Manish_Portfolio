@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
+import mongoose from 'mongoose';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -86,8 +87,11 @@ app.use('/api/auth/login', loginLimiter);
 
 // Health check route
 app.get('/api/health', (req, res) => {
+  const dbStates = ['disconnected', 'connected', 'connecting', 'disconnecting'];
   res.status(200).json({
     status: 'online',
+    database: dbStates[mongoose.connection.readyState] || 'unknown',
+    hasMongoUri: Boolean(process.env.MONGO_URI || process.env.MONGODB_URI),
     timestamp: new Date().toISOString(),
     service: 'Manish Singh Kushwah Portfolio API',
   });
