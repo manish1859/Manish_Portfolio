@@ -24,7 +24,7 @@ const SkillsSection = ({ skills = [], loading = false }) => {
           </p>
 
           {/* Glass Pill Category Filter Tabs */}
-          <Nav className="pill-nav-wrap justify-content-center mb-2">
+          <Nav className="pill-nav-wrap pill-nav-scrollable justify-content-start justify-content-sm-center mb-2">
             {categories.map((cat) => (
               <Nav.Item key={cat}>
                 <Nav.Link

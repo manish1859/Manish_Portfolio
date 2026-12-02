@@ -22,11 +22,11 @@ const HeroSection = ({ profile }) => {
   }, [avatar]);
 
   return (
-    <section className="position-relative overflow-hidden py-5">
+    <section className="position-relative overflow-hidden py-3 py-md-5">
       <Container className="py-2 py-lg-4">
         <div
-          className="card-clean p-4 p-md-5 position-relative overflow-hidden"
-          style={{ borderRadius: '28px' }}
+          className="card-clean p-3 p-sm-4 p-md-5 position-relative overflow-hidden"
+          style={{ borderRadius: '24px' }}
         >
           <Row className="align-items-center gy-5">
             <Col lg={7}>
@@ -126,10 +126,9 @@ const HeroSection = ({ profile }) => {
                 className="position-relative d-inline-block w-100"
                 style={{ maxWidth: '370px' }}
               >
-                <div className="p-3 bg-white bg-opacity-75 shadow-lg rounded-4 border border-white position-relative">
+                <div className="p-2 p-sm-3 bg-white bg-opacity-75 shadow-lg rounded-4 border border-white position-relative">
                   <div
-                    className="rounded-4 overflow-hidden position-relative d-flex align-items-center justify-content-center"
-                    style={{ height: '400px', backgroundColor: '#EDE9FE' }}
+                    className="hero-avatar-box rounded-4 overflow-hidden position-relative d-flex align-items-center justify-content-center"
                   >
                     {avatar && !imgError ? (
                       <img
@@ -147,25 +146,25 @@ const HeroSection = ({ profile }) => {
 
                   {/* Floating Glass Metric Badge */}
                   <div
-                    className="position-absolute bottom-0 start-50 translate-middle-x mb-4 p-3 rounded-4 shadow-lg border border-white d-flex align-items-center gap-3"
+                    className="position-absolute bottom-0 start-50 translate-middle-x mb-3 mb-sm-4 p-2 p-sm-3 rounded-4 shadow-lg border border-white d-flex align-items-center gap-2 gap-sm-3"
                     style={{
-                      width: '88%',
-                      background: 'rgba(255, 255, 255, 0.88)',
+                      width: '90%',
+                      background: 'rgba(255, 255, 255, 0.90)',
                       backdropFilter: 'blur(16px)',
                     }}
                   >
                     <div
-                      className="d-flex align-items-center justify-content-center rounded-3 text-white fw-bold px-2 py-2"
+                      className="d-flex align-items-center justify-content-center rounded-3 text-white fw-bold px-2 py-2 flex-shrink-0"
                       style={{
                         background: 'linear-gradient(135deg, #7C3AED, #6366F1)',
-                        fontSize: '0.85rem',
+                        fontSize: '0.8rem',
                       }}
                     >
                       MERN
                     </div>
-                    <div className="text-start">
-                      <div className="fw-bold text-navy small">Full Stack Architect</div>
-                      <div className="text-muted" style={{ fontSize: '0.73rem' }}>
+                    <div className="text-start" style={{ minWidth: 0 }}>
+                      <div className="fw-bold text-navy small text-truncate">Full Stack Architect</div>
+                      <div className="text-muted text-truncate" style={{ fontSize: '0.7rem' }}>
                         React • Express • Node • MongoDB
                       </div>
                     </div>

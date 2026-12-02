@@ -68,7 +68,7 @@ const Projects = () => {
             </Col>
 
             <Col lg={6} md={12} className="d-flex justify-content-lg-end">
-              <Nav className="pill-nav-wrap">
+              <Nav className="pill-nav-wrap pill-nav-scrollable">
                 {categories.map((cat) => (
                   <Nav.Item key={cat}>
                     <Nav.Link

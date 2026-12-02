@@ -36,7 +36,7 @@ const ProjectsSection = ({ projects = [], loading = false }) => {
         </div>
 
         {/* Glass Pill Filter Tabs */}
-        <Nav className="pill-nav-wrap mb-4">
+        <Nav className="pill-nav-wrap pill-nav-scrollable mb-4">
           {categories.map((cat) => (
             <Nav.Item key={cat}>
               <Nav.Link

@@ -1,4 +1,5 @@
 import Project from '../models/Project.js';
+import { fileToDataUrl } from '../middleware/uploadMiddleware.js';
 
 // @desc    Get all projects (public gets published only, admin gets all)
 // @route   GET /api/projects
@@ -71,9 +72,9 @@ export const getProjectById = async (req, res) => {
 export const createProject = async (req, res) => {
   const projectData = { ...req.body };
 
-  // Handle uploaded thumbnail
+  // Handle uploaded thumbnail (persistent Base64 Data URL in MongoDB)
   if (req.file) {
-    projectData.thumbnail = `/uploads/${req.file.filename}`;
+    projectData.thumbnail = fileToDataUrl(req.file);
   }
 
   // Parse arrays if passed as JSON string or comma-separated
@@ -117,9 +118,9 @@ export const updateProject = async (req, res) => {
 
   const updateData = { ...req.body };
 
-  // Handle uploaded thumbnail
+  // Handle uploaded thumbnail (persistent Base64 Data URL in MongoDB)
   if (req.file) {
-    updateData.thumbnail = `/uploads/${req.file.filename}`;
+    updateData.thumbnail = fileToDataUrl(req.file);
   }
 
   if (typeof updateData.technologies === 'string') {

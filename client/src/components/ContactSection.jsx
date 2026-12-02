@@ -147,7 +147,7 @@ const ContactSection = ({ profile, settings }) => {
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
-                        placeholder="e.g. John Doe"
+                        placeholder="Enter your name"
                         required
                         className="py-2"
                       />
@@ -162,7 +162,7 @@ const ContactSection = ({ profile, settings }) => {
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
-                        placeholder="john@example.com"
+                        placeholder="Enter your mail"
                         required
                         className="py-2"
                       />
@@ -177,7 +177,7 @@ const ContactSection = ({ profile, settings }) => {
                         name="subject"
                         value={formData.subject}
                         onChange={handleChange}
-                        placeholder="e.g. Full Stack Role Opportunity / Project Inquiry"
+                        placeholder="Full Stack Role Opportunity / Project Inquiry"
                         required
                         className="py-2"
                       />
@@ -193,7 +193,7 @@ const ContactSection = ({ profile, settings }) => {
                         name="message"
                         value={formData.message}
                         onChange={handleChange}
-                        placeholder="Describe your project, team requirements, or position..."
+                        placeholder="Describe your project"
                         required
                       />
                     </Form.Group>

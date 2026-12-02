@@ -1,4 +1,5 @@
 import Profile from '../models/Profile.js';
+import { fileToDataUrl } from '../middleware/uploadMiddleware.js';
 
 // @desc    Get profile details
 // @route   GET /api/profile
@@ -31,16 +32,16 @@ export const updateProfile = async (req, res) => {
     profile = new Profile();
   }
 
-  // Handle uploaded files
+  // Handle uploaded files (store as persistent Base64 Data URLs in MongoDB)
   if (req.files) {
     if (req.files.avatar && req.files.avatar[0]) {
-      req.body.avatar = `/uploads/${req.files.avatar[0].filename}`;
+      req.body.avatar = fileToDataUrl(req.files.avatar[0]);
     }
     if (req.files.resume && req.files.resume[0]) {
-      req.body.resumeUrl = `/uploads/${req.files.resume[0].filename}`;
+      req.body.resumeUrl = fileToDataUrl(req.files.resume[0]);
     }
   } else if (req.file) {
-    req.body.avatar = `/uploads/${req.file.filename}`;
+    req.body.avatar = fileToDataUrl(req.file);
   }
 
   // Parse nested objects if sent as JSON strings via FormData

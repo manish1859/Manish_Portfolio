@@ -236,6 +236,44 @@ a:hover {
   gap: 4px;
 }
 
+.pill-nav-scrollable {
+  max-width: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.pill-nav-scrollable::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-avatar-box {
+  height: 400px;
+  background-color: #EDE9FE;
+}
+
+@media (max-width: 768px) {
+  .hero-avatar-box {
+    height: 300px;
+  }
+
+  .pill-nav-scrollable .nav-link-modern {
+    padding: 6px 12px !important;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar-collapse .pill-nav-wrap {
+    border-radius: 16px;
+    width: 100%;
+    padding: 8px;
+  }
+}
+
 .nav-link-modern {
   color: var(--text-muted) !important;
   font-weight: 500;

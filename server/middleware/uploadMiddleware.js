@@ -1,32 +1,9 @@
 import multer from 'multer';
 import path from 'path';
-import fs from 'fs';
-import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-// Ensure uploads directory exists
-const uploadDir = path.join(__dirname, '../uploads');
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
-}
-
-// Storage configuration
-const storage = multer.diskStorage({
-  destination(req, file, cb) {
-    cb(null, uploadDir);
-  },
-  filename(req, file, cb) {
-    const ext = path.extname(file.originalname);
-    const uniqueSuffix = `${Date.now()}-${Math.round(Math.random() * 1e9)}`;
-    const sanitizedName = file.originalname
-      .replace(ext, '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, '-');
-    cb(null, `${sanitizedName}-${uniqueSuffix}${ext}`);
-  },
-});
+// Use memory storage so uploaded images & resumes persist in MongoDB Atlas
+// (Render free tier has an ephemeral disk that wipes local /uploads on restart)
+const storage = multer.memoryStorage();
 
 // File filter for images and documents (PDF for resume)
 const fileFilter = (req, file, cb) => {
@@ -41,8 +18,14 @@ const fileFilter = (req, file, cb) => {
   }
 };
 
+export const fileToDataUrl = (file) => {
+  if (!file || !file.buffer) return null;
+  const mime = file.mimetype || 'application/octet-stream';
+  return `data:${mime};base64,${file.buffer.toString('base64')}`;
+};
+
 export const upload = multer({
   storage,
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB limit
+  limits: { fileSize: 8 * 1024 * 1024 }, // 8MB limit (safe within MongoDB 16MB BSON limit)
   fileFilter,
 });
