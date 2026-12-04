@@ -24,10 +24,11 @@ export const sendContactNotification = async ({ name, email, subject, message })
     const receiverEmail = process.env.CONTACT_RECEIVER_EMAIL || process.env.SMTP_USER;
 
     const mailOptions = {
-      from: `"${name} (Portfolio Inquiry)" <${process.env.SMTP_FROM_EMAIL || user}>`,
+      from: `"${name} (${email})" <${process.env.SMTP_FROM_EMAIL || user}>`,
       to: receiverEmail,
-      replyTo: email,
-      subject: `[Portfolio Inquiry] ${subject}`,
+      replyTo: `"${name}" <${email}>`,
+      subject: `[Portfolio Inquiry] ${subject} — from ${name} (${email})`,
+      text: `New Contact Message Received\n\nName: ${name}\nSender Email: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;">
           <h2 style="color: #2563EB; margin-top: 0;">New Contact Message Received</h2>
