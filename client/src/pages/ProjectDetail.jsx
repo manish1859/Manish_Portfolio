@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Container, Row, Col, Card, Badge, Spinner } from 'react-bootstrap';
+import { motion } from 'framer-motion';
 import {
   FiArrowLeft,
   FiExternalLink,
@@ -35,6 +36,17 @@ const ProjectDetail = () => {
 
     fetchProject();
   }, [id]);
+
+  // Ensure project detail always starts from the top when opened or loaded
+  useEffect(() => {
+    const html = document.documentElement;
+    const prevBehavior = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    html.scrollTop = 0;
+    document.body.scrollTop = 0;
+    html.style.scrollBehavior = prevBehavior;
+  }, [id, loading]);
 
   if (loading) {
     return (
@@ -77,7 +89,12 @@ const ProjectDetail = () => {
   } = project;
 
   return (
-    <div className="py-5 bg-main">
+    <motion.div
+      className="py-5 bg-main"
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+    >
       <Container>
         {/* Navigation Breadcrumb */}
         <div className="mb-4">
@@ -243,7 +260,7 @@ const ProjectDetail = () => {
           </Col>
         </Row>
       </Container>
-    </div>
+    </motion.div>
   );
 };
 
