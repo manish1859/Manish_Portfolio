@@ -44,14 +44,23 @@ body {
   color: var(--navy);
   line-height: 1.6;
   background-color: #EEF2F9;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #EEF2F9;
   background-image:
     radial-gradient(at 8% 12%, rgba(244, 211, 206, 0.6) 0px, transparent 48%),
     radial-gradient(at 90% 10%, rgba(214, 224, 248, 0.72) 0px, transparent 50%),
     radial-gradient(at 80% 82%, rgba(196, 228, 238, 0.68) 0px, transparent 50%),
     radial-gradient(at 15% 85%, rgba(235, 205, 218, 0.6) 0px, transparent 48%);
-  background-attachment: fixed;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  will-change: transform;
 }
 
 h1, h2, h3, h4, h5, h6 {

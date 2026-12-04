@@ -24,9 +24,49 @@ export const resolveAssetUrl = (url) => {
   return url;
 };
 
-// Response interceptor to handle token expiration or unauthorized redirects
+// Lightweight in-memory GET cache & in-flight deduplication for fast navigation
+const CACHE_TTL_MS = 60 * 1000;
+const getCache = new Map();
+const inFlightGets = new Map();
+
+const cachedGet = (url, config = {}) => {
+  const key = `${url}:${JSON.stringify(config?.params || {})}`;
+  const now = Date.now();
+  const cached = getCache.get(key);
+  if (cached && now - cached.ts < CACHE_TTL_MS) {
+    return Promise.resolve(cached.res);
+  }
+  if (inFlightGets.has(key)) {
+    return inFlightGets.get(key);
+  }
+  const req = api
+    .get(url, config)
+    .then((res) => {
+      getCache.set(key, { res, ts: Date.now() });
+      inFlightGets.delete(key);
+      return res;
+    })
+    .catch((err) => {
+      inFlightGets.delete(key);
+      throw err;
+    });
+  inFlightGets.set(key, req);
+  return req;
+};
+
+export const clearApiCache = () => {
+  getCache.clear();
+};
+
+// Clear read cache whenever any mutation succeeds
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    const method = response.config?.method?.toLowerCase();
+    if (method && method !== 'get') {
+      getCache.clear();
+    }
+    return response;
+  },
   (error) => {
     // If 401 Unauthorized occurs on protected routes (except during login check), handle gracefully
     if (error.response && error.response.status === 401) {
@@ -54,7 +94,7 @@ export const authService = {
 
 // Profile
 export const profileService = {
-  getProfile: () => api.get('/profile'),
+  getProfile: () => cachedGet('/profile'),
   updateProfile: (formData) =>
     api.put('/profile', formData, {
       headers: {
@@ -65,8 +105,8 @@ export const profileService = {
 
 // Projects
 export const projectService = {
-  getProjects: (params) => api.get('/projects', { params }),
-  getProjectById: (id) => api.get(`/projects/${id}`),
+  getProjects: (params) => cachedGet('/projects', { params }),
+  getProjectById: (id) => cachedGet(`/projects/${id}`),
   createProject: (formData) =>
     api.post('/projects', formData, {
       headers: {
@@ -84,7 +124,7 @@ export const projectService = {
 
 // Skills
 export const skillService = {
-  getSkills: () => api.get('/skills'),
+  getSkills: () => cachedGet('/skills'),
   createSkill: (data) => api.post('/skills', data),
   updateSkill: (id, data) => api.put(`/skills/${id}`, data),
   deleteSkill: (id) => api.delete(`/skills/${id}`),
@@ -92,7 +132,7 @@ export const skillService = {
 
 // Experience & Education
 export const experienceService = {
-  getExperience: (params) => api.get('/experience', { params }),
+  getExperience: (params) => cachedGet('/experience', { params }),
   createExperience: (data) => api.post('/experience', data),
   updateExperience: (id, data) => api.put(`/experience/${id}`, data),
   deleteExperience: (id) => api.delete(`/experience/${id}`),
@@ -114,7 +154,7 @@ export const dashboardService = {
 
 // Website Settings
 export const settingsService = {
-  getSettings: () => api.get('/settings'),
+  getSettings: () => cachedGet('/settings'),
   updateSettings: (data) => api.put('/settings', data),
 };
 

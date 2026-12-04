@@ -31,6 +31,11 @@ const Projects = () => {
       }
     };
 
+    if (!search.trim()) {
+      fetchProjects();
+      return;
+    }
+
     const timer = setTimeout(() => {
       fetchProjects();
     }, 250);

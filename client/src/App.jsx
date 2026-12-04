@@ -1,34 +1,40 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
+import { Spinner } from 'react-bootstrap';
 
-// Layouts
+// Eagerly loaded initial layout & home page
 import PublicLayout from './layouts/PublicLayout';
-import AdminLayout from './layouts/AdminLayout';
-
-// Public Pages
 import Home from './pages/Home';
-import About from './pages/About';
-import Projects from './pages/Projects';
-import ProjectDetail from './pages/ProjectDetail';
-import Contact from './pages/Contact';
-import NotFound from './pages/NotFound';
 
-// Admin Pages
-import Login from './admin/Login';
-import Dashboard from './admin/Dashboard';
-import ManageProfile from './admin/ManageProfile';
-import ManageProjects from './admin/ManageProjects';
-import ManageSkills from './admin/ManageSkills';
-import ManageExperience from './admin/ManageExperience';
-import ManageMessages from './admin/ManageMessages';
-import ManageSettings from './admin/ManageSettings';
+// Lazy-loaded Public Pages
+const About = lazy(() => import('./pages/About'));
+const Projects = lazy(() => import('./pages/Projects'));
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
+const Contact = lazy(() => import('./pages/Contact'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
-// Protected Route Guard
-import ProtectedRoute from './routes/ProtectedRoute';
+// Lazy-loaded Admin Pages & Guard (excluded from initial public bundle)
+const AdminLayout = lazy(() => import('./layouts/AdminLayout'));
+const ProtectedRoute = lazy(() => import('./routes/ProtectedRoute'));
+const Login = lazy(() => import('./admin/Login'));
+const Dashboard = lazy(() => import('./admin/Dashboard'));
+const ManageProfile = lazy(() => import('./admin/ManageProfile'));
+const ManageProjects = lazy(() => import('./admin/ManageProjects'));
+const ManageSkills = lazy(() => import('./admin/ManageSkills'));
+const ManageExperience = lazy(() => import('./admin/ManageExperience'));
+const ManageMessages = lazy(() => import('./admin/ManageMessages'));
+const ManageSettings = lazy(() => import('./admin/ManageSettings'));
+
+const PageLoader = () => (
+  <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '50vh' }}>
+    <Spinner animation="border" variant="primary" />
+  </div>
+);
 
 function App() {
   return (
-    <Routes>
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
       {/* Public Portfolio Routes */}
       <Route path="/" element={<PublicLayout />}>
         <Route index element={<Home />} />
@@ -62,7 +68,8 @@ function App() {
 
       {/* Catch-all 404 Route */}
       <Route path="*" element={<NotFound />} />
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 }
 

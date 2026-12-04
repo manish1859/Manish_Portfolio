@@ -33,6 +33,8 @@ const ProjectCard = ({ project }) => {
               'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80'
             }
             alt={title}
+            loading="lazy"
+            decoding="async"
             className="w-100 h-100 object-fit-cover"
             style={{ transition: 'transform 0.35s ease' }}
             onError={(e) => {
