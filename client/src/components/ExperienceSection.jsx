@@ -49,7 +49,7 @@ const ExperienceSection = ({ experience = [] }) => {
                       </div>
                       <Badge
                         bg="white"
-                        className="text-dark border rounded-pill px-3 py-1 small fw-semibold"
+                        className="text-dark border rounded-3 px-3 py-1 small fw-semibold"
                       >
                         {item.type}
                       </Badge>
@@ -115,7 +115,7 @@ const ExperienceSection = ({ experience = [] }) => {
                       </div>
                       <Badge
                         bg="white"
-                        className="text-dark border rounded-pill px-3 py-1 small fw-semibold"
+                        className="text-dark border rounded-3 px-3 py-1 small fw-semibold"
                       >
                         {item.type}
                       </Badge>

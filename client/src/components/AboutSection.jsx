@@ -59,7 +59,7 @@ const AboutSection = ({ profile }) => {
               <Col sm={6}>
                 <div className="card-clean p-4 text-center h-100">
                   <div
-                    className="d-inline-flex p-3 rounded-4 mb-3"
+                    className="d-inline-flex p-3 rounded-3 mb-3"
                     style={{ backgroundColor: '#EDE9FE', color: '#7C3AED' }}
                   >
                     <FiBriefcase size={24} />
@@ -72,7 +72,7 @@ const AboutSection = ({ profile }) => {
               <Col sm={6}>
                 <div className="card-clean p-4 text-center h-100">
                   <div
-                    className="d-inline-flex p-3 rounded-4 mb-3"
+                    className="d-inline-flex p-3 rounded-3 mb-3"
                     style={{ backgroundColor: '#EDE9FE', color: '#7C3AED' }}
                   >
                     <FiCode size={24} />
@@ -85,7 +85,7 @@ const AboutSection = ({ profile }) => {
               <Col sm={6}>
                 <div className="card-clean p-4 text-center h-100">
                   <div
-                    className="d-inline-flex p-3 rounded-4 mb-3"
+                    className="d-inline-flex p-3 rounded-3 mb-3"
                     style={{ backgroundColor: '#EDE9FE', color: '#7C3AED' }}
                   >
                     <FiAward size={24} />
@@ -98,7 +98,7 @@ const AboutSection = ({ profile }) => {
               <Col sm={6}>
                 <div className="card-clean p-4 text-center h-100">
                   <div
-                    className="d-inline-flex p-3 rounded-4 mb-3"
+                    className="d-inline-flex p-3 rounded-3 mb-3"
                     style={{ backgroundColor: '#EDE9FE', color: '#7C3AED' }}
                   >
                     <FiLayers size={24} />

@@ -63,7 +63,7 @@ const Login = () => {
           </Link>
 
           <div
-            className="d-inline-flex align-items-center justify-content-center text-white fw-bold rounded-4 shadow-sm mb-3"
+            className="d-inline-flex align-items-center justify-content-center text-white fw-bold rounded-3 shadow-sm mb-3"
             style={{
               width: '52px',
               height: '52px',

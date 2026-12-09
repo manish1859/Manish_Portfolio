@@ -27,7 +27,7 @@ const SkillCard = ({ skill }) => {
           </span>
         </div>
         <span
-          className="fw-bold small flex-shrink-0 px-2 py-1 rounded-pill"
+          className="fw-bold small flex-shrink-0 px-2 py-1 rounded-3"
           style={{
             color: '#7C3AED',
             backgroundColor: '#EDE9FE',

@@ -24,7 +24,7 @@ const ProjectCard = ({ project }) => {
     <Card className="card-clean h-100 overflow-hidden">
       <div className="p-2 pb-0">
         <div
-          className="position-relative overflow-hidden rounded-4"
+          className="position-relative overflow-hidden rounded-3"
           style={{ height: '205px', backgroundColor: '#EDE9FE' }}
         >
           <img
@@ -49,7 +49,7 @@ const ProjectCard = ({ project }) => {
               <Badge
                 bg="white"
                 text="dark"
-                className="bg-opacity-90 rounded-pill px-3 py-1 fw-semibold shadow-sm"
+                className="bg-opacity-90 rounded-3 px-3 py-1 fw-semibold shadow-sm"
                 style={{ fontSize: '0.72rem' }}
               >
                 {category}
@@ -93,7 +93,7 @@ const ProjectCard = ({ project }) => {
                 href={liveDemo}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-sm rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1 text-white"
+                className="btn btn-sm rounded-3 px-3 fw-semibold d-inline-flex align-items-center gap-1 text-white"
                 style={{ backgroundColor: '#7C3AED' }}
                 aria-label={`Live Demo of ${title}`}
               >
@@ -106,7 +106,7 @@ const ProjectCard = ({ project }) => {
                 href={githubRepo}
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-sm btn-light border rounded-pill px-3 fw-semibold d-inline-flex align-items-center gap-1"
+                className="btn btn-sm btn-light border rounded-3 px-3 fw-semibold d-inline-flex align-items-center gap-1"
                 aria-label={`GitHub Repo of ${title}`}
               >
                 <FiGithub size={13} />

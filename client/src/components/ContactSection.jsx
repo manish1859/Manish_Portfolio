@@ -114,7 +114,7 @@ const ContactSection = ({ profile, settings }) => {
                 </div>
               </div>
 
-              <div className="p-3 bg-white bg-opacity-75 rounded-4 border mt-auto">
+              <div className="p-3 bg-white bg-opacity-75 rounded-3 border mt-auto">
                 <div className="d-flex align-items-center gap-2 mb-1">
                   <span className="status-dot"></span>
                   <span className="fw-semibold text-navy small">Current Status</span>

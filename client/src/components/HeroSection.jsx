@@ -26,7 +26,7 @@ const HeroSection = ({ profile }) => {
       <Container className="py-2 py-lg-4">
         <div
           className="card-clean p-3 p-sm-4 p-md-5 position-relative overflow-hidden"
-          style={{ borderRadius: '24px' }}
+          style={{ borderRadius: '8px' }}
         >
           <Row className="align-items-center gy-5">
             <Col lg={7}>
@@ -126,9 +126,9 @@ const HeroSection = ({ profile }) => {
                 className="position-relative d-inline-block w-100"
                 style={{ maxWidth: '370px' }}
               >
-                <div className="p-2 p-sm-3 bg-white bg-opacity-75 shadow-lg rounded-4 border border-white position-relative">
+                <div className="p-2 p-sm-3 bg-white bg-opacity-75 shadow-lg rounded-3 border border-white position-relative">
                   <div
-                    className="hero-avatar-box rounded-4 overflow-hidden position-relative d-flex align-items-center justify-content-center"
+                    className="hero-avatar-box rounded-3 overflow-hidden position-relative d-flex align-items-center justify-content-center"
                   >
                     {avatar && !imgError ? (
                       <img
@@ -146,7 +146,7 @@ const HeroSection = ({ profile }) => {
 
                   {/* Floating Glass Metric Badge */}
                   <div
-                    className="position-absolute bottom-0 start-50 translate-middle-x mb-3 mb-sm-4 p-2 p-sm-3 rounded-4 shadow-lg border border-white d-flex align-items-center gap-2 gap-sm-3"
+                    className="position-absolute bottom-0 start-50 translate-middle-x mb-3 mb-sm-4 p-2 p-sm-3 rounded-3 shadow-lg border border-white d-flex align-items-center gap-2 gap-sm-3"
                     style={{
                       width: '90%',
                       background: 'rgba(255, 255, 255, 0.90)',

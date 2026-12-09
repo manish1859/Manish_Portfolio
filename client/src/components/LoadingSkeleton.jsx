@@ -4,7 +4,7 @@ import { Card, Placeholder } from 'react-bootstrap';
 export const CardSkeleton = () => (
   <Card className="card-clean border-0 p-4 h-100">
     <Placeholder as="div" animation="glow" className="mb-3">
-      <Placeholder xs={12} style={{ height: '180px', borderRadius: '12px' }} />
+      <Placeholder xs={12} style={{ height: '180px', borderRadius: '8px' }} />
     </Placeholder>
     <Placeholder as={Card.Title} animation="glow">
       <Placeholder xs={8} />

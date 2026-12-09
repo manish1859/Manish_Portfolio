@@ -52,7 +52,7 @@ const PublicFooter = ({ profile, settings }) => {
             <p className="text-muted small mb-3" style={{ maxWidth: '380px' }}>
               MERN Stack Developer engineering high-quality web applications, performant APIs, and modern user experiences.
             </p>
-            <div className="d-inline-flex align-items-center px-3 py-1 rounded-pill bg-white border text-muted small shadow-sm">
+            <div className="d-inline-flex align-items-center px-3 py-1 rounded-3 bg-white border text-muted small shadow-sm">
               <span className="status-dot"></span>
               <span>{profile?.availabilityStatus || 'Available for full-time roles & projects'}</span>
             </div>
