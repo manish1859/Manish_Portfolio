@@ -108,11 +108,11 @@ const About = () => {
                 </li>
                 <li className="d-flex justify-content-between border-bottom pb-2">
                   <span className="fw-semibold text-navy">Experience</span>
-                  <span>{profile?.stats?.yearsExperience || 2}+ Years</span>
+                  <span>{profile?.stats?.yearsExperience ?? 0}+ Years</span>
                 </li>
                 <li className="d-flex justify-content-between border-bottom pb-2">
                   <span className="fw-semibold text-navy">Completed Projects</span>
-                  <span>{profile?.stats?.projectsCompleted || 15}+</span>
+                  <span>{profile?.stats?.projectsCompleted ?? 0}+</span>
                 </li>
                 <li className="d-flex justify-content-between border-bottom pb-2">
                   <span className="fw-semibold text-navy">Availability</span>
