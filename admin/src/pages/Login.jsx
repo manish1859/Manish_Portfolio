@@ -106,7 +106,7 @@ const Login = () => {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@manishportfolio.dev"
+                placeholder="Enter mail"
                 required
                 autoFocus
                 className="py-2"
