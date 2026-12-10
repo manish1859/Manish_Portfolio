@@ -81,8 +81,6 @@ const Login = () => {
             />
           </div>
 
-          <h3 className="fw-extrabold text-navy mb-1">MK Studio Admin</h3>
-          <p className="text-muted small">Sign in to manage Manish Singh Kushwah's portfolio</p>
         </div>
 
         <div className="bento-card p-4 p-sm-5" style={{ backdropFilter: 'blur(24px)' }}>

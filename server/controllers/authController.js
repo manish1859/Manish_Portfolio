@@ -119,7 +119,7 @@ export const login = async (req, res) => {
     if (!admin) {
       return res.status(401).json({
         success: false,
-        message: 'Invalid credentials. Please use admin@manishportfolio.dev and AdminPassword@2026',
+        message: 'Invalid credentials',
       });
     }
 
@@ -127,7 +127,7 @@ export const login = async (req, res) => {
     if (!isMatch) {
       return res.status(401).json({
         success: false,
-        message: 'Invalid credentials. Password incorrect.',
+        message: 'Invalid credentials',
       });
     }
 
