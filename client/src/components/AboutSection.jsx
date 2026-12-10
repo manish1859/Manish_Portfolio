@@ -5,10 +5,10 @@ import { resolveAssetUrl } from '../services/api';
 
 const AboutSection = ({ profile }) => {
   const stats = profile?.stats || {
-    yearsExperience: 2,
-    projectsCompleted: 15,
-    happyClients: 12,
-    codeCommits: 650,
+    yearsExperience: 0,
+    projectsCompleted: 0,
+    happyClients: 0,
+    codeCommits: 0,
   };
 
   const resumeUrl = resolveAssetUrl(profile?.resumeUrl) || '/Manish_Singh_Kushwah_Resume.pdf';
