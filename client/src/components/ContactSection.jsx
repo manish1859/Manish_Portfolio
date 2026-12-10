@@ -13,17 +13,36 @@ const ContactSection = ({ profile, settings }) => {
 
   const [loading, setLoading] = useState(false);
   const [feedback, setFeedback] = useState({ type: '', message: '' });
+  const [nameError, setNameError] = useState('');
 
   const email = profile?.email || settings?.contactEmail || 'manishsinghkushwah@example.com';
   const location = profile?.location || 'India';
 
+  const validateName = (value) => {
+    const trimmed = value.trim();
+    if (trimmed && !/^[a-zA-Z0-9 ]+$/.test(trimmed)) {
+      return 'Name cannot contain special characters.';
+    }
+    return '';
+  };
+
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+    if (name === 'name') {
+      setNameError(validateName(value));
+    }
     if (feedback.message) setFeedback({ type: '', message: '' });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const currentNameError = validateName(formData.name);
+    if (currentNameError) {
+      setNameError(currentNameError);
+      return;
+    }
 
     if (!formData.name || !formData.email || !formData.subject || !formData.message) {
       setFeedback({
@@ -148,9 +167,16 @@ const ContactSection = ({ profile, settings }) => {
                         value={formData.name}
                         onChange={handleChange}
                         placeholder="Enter your name"
+                        isInvalid={Boolean(nameError)}
                         required
                         className="py-2"
+                        style={nameError ? { borderColor: '#dc3545', borderBottom: '2px solid #dc3545' } : undefined}
                       />
+                      {nameError && (
+                        <Form.Control.Feedback type="invalid" className="d-block">
+                          {nameError}
+                        </Form.Control.Feedback>
+                      )}
                     </Form.Group>
                   </Col>
 
