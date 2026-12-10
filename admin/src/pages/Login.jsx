@@ -140,22 +140,7 @@ const Login = () => {
             </Button>
           </Form>
 
-          <div className="mt-4 pt-3 border-top text-center text-muted small">
-            <span>Default Admin Credentials:</span>
-            <div className="fw-medium text-navy mt-1 mb-2" style={{ fontSize: '0.8rem' }}>
-              <code>admin@manishportfolio.dev</code> / <code>AdminPassword@2026</code>
-            </div>
-            <button
-              type="button"
-              className="btn-pill-white py-1 px-3 small"
-              onClick={() => {
-                setEmail('admin@manishportfolio.dev');
-                setPassword('AdminPassword@2026');
-              }}
-            >
-              Autofill Credentials
-            </button>
-          </div>
+
         </div>
       </Container>
     </div>
