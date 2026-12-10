@@ -7,6 +7,7 @@ import {
   deleteMessage,
 } from '../controllers/messageController.js';
 import { protect } from '../middleware/authMiddleware.js';
+import validateFields from '../middleware/validateFeilds.js';
 import rateLimit from 'express-rate-limit';
 
 const router = express.Router();
@@ -24,7 +25,7 @@ const contactLimiter = rateLimit({
 });
 
 router.route('/')
-  .post(contactLimiter, createMessage)
+  .post(contactLimiter, validateFields, createMessage)
   .get(protect, getMessages);
 
 router.route('/:id')
