@@ -67,17 +67,7 @@ api.interceptors.response.use(
     }
     return response;
   },
-  (error) => {
-    // If 401 Unauthorized occurs on protected routes (except during login check), handle gracefully
-    if (error.response && error.response.status === 401) {
-      const currentPath = window.location.pathname;
-      if (currentPath.startsWith('/admin') && currentPath !== '/admin/login') {
-        // Redirect to login if on protected admin page
-        window.location.href = '/admin/login?sessionExpired=true';
-      }
-    }
-    return Promise.reject(error);
-  }
+  (error) => Promise.reject(error)
 );
 
 // ============================================================================
