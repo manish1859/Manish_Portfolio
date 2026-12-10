@@ -101,7 +101,7 @@ const Login = () => {
 
           <Form onSubmit={handleSubmit}>
             <Form.Group className="mb-3" controlId="adminEmail">
-              <Form.Label className="fw-semibold text-navy small">Admin Email</Form.Label>
+              <Form.Label className="fw-semibold text-navy small"> Email</Form.Label>
               <Form.Control
                 type="email"
                 value={email}
@@ -119,7 +119,7 @@ const Login = () => {
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••"
+                placeholder="password"
                 required
                 className="py-2"
               />
