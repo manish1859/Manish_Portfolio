@@ -2,6 +2,7 @@ import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { FiGithub, FiLinkedin, FiTwitter, FiMail } from 'react-icons/fi';
+import BrandLogo from './BrandLogo';
 
 const PublicFooter = ({ profile, settings }) => {
   const currentYear = new Date().getFullYear();
@@ -26,25 +27,7 @@ const PublicFooter = ({ profile, settings }) => {
         <Row className="gy-4 align-items-center">
           <Col lg={5} md={6}>
             <div className="d-flex align-items-center gap-2 mb-2">
-              <div
-                className="d-flex align-items-center justify-content-center rounded-circle"
-                style={{
-                  width: '32px',
-                  height: '32px',
-                  background: 'linear-gradient(135deg, #7C3AED, #6366F1)',
-                }}
-              >
-                <div
-                  style={{
-                    width: '14px',
-                    height: '14px',
-                    borderRadius: '50%',
-                    border: '3px solid #ffffff',
-                    borderTopColor: 'transparent',
-                    transform: 'rotate(45deg)',
-                  }}
-                />
-              </div>
+              <BrandLogo size={32} />
               <span className="fw-bold text-navy fs-5">
                 {profile?.fullName || 'Manish Singh Kushwah'}
               </span>

@@ -30,6 +30,7 @@ const adminSchema = new mongoose.Schema(
     lastLogin: {
       type: Date,
     },
+
   },
   {
     timestamps: true,

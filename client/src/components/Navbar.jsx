@@ -3,6 +3,7 @@ import { Navbar, Nav, Container } from 'react-bootstrap';
 import { Link, NavLink } from 'react-router-dom';
 import { FiArrowRight, FiDownload } from 'react-icons/fi';
 import { resolveAssetUrl } from '../services/api';
+import BrandLogo from './BrandLogo';
 
 const PublicNavbar = ({ profile }) => {
   const [scrolled, setScrolled] = useState(false);
@@ -22,25 +23,7 @@ const PublicNavbar = ({ profile }) => {
     >
       <Container>
         <Navbar.Brand as={Link} to="/" className="d-flex align-items-center gap-2">
-          <div
-            className="d-flex align-items-center justify-content-center rounded-circle shadow-sm"
-            style={{
-              width: '38px',
-              height: '38px',
-              background: 'linear-gradient(135deg, #7C3AED, #6366F1)',
-            }}
-          >
-            <div
-              style={{
-                width: '18px',
-                height: '18px',
-                borderRadius: '50%',
-                border: '4px solid #ffffff',
-                borderTopColor: 'transparent',
-                transform: 'rotate(45deg)',
-              }}
-            />
-          </div>
+          <BrandLogo size={38} className="shadow-sm" />
           <div className="d-flex flex-column">
             <span className="fw-bold text-navy" style={{ fontSize: '1rem', lineHeight: '1.2' }}>
               {profile?.fullName || 'Manish Singh Kushwah'}

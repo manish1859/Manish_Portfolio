@@ -52,36 +52,7 @@ const Login = () => {
   return (
     <div className="d-flex align-items-center justify-content-center min-vh-100 py-5 px-3">
       <Container style={{ maxWidth: '440px' }}>
-        <div className="text-center mb-4">
-          <a
-            href={publicSiteUrl}
-            className="text-muted text-decoration-none small d-inline-flex align-items-center gap-1 mb-3"
-          >
-            <FiArrowLeft size={14} />
-            <span>Return to Public Portfolio</span>
-          </a>
-
-          <div
-            className="d-inline-flex align-items-center justify-content-center rounded-circle shadow-sm mx-auto mb-3"
-            style={{
-              width: '54px',
-              height: '54px',
-              background: 'linear-gradient(135deg, #7C3AED, #6366F1)',
-            }}
-          >
-            <div
-              style={{
-                width: '24px',
-                height: '24px',
-                borderRadius: '50%',
-                border: '5px solid #ffffff',
-                borderTopColor: 'transparent',
-                transform: 'rotate(45deg)',
-              }}
-            />
-          </div>
-
-        </div>
+  
 
         <div className="bento-card p-4 p-sm-5" style={{ backdropFilter: 'blur(24px)' }}>
           {sessionExpired && (
