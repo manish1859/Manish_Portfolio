@@ -100,7 +100,7 @@ export const login = async (req, res) => {
     if (!admin) {
       const adminCount = await Admin.countDocuments();
       if (adminCount === 0) {
-        const defaultEmail = (process.env.ADMIN_EMAIL || 'admin@manish.com').toLowerCase();
+        const defaultEmail = (process.env.ADMIN_EMAIL ).toLowerCase();
         const defaultPassword = process.env.ADMIN_PASSWORD || 'manish@admin';
         const defaultName = process.env.ADMIN_NAME || 'Manish Singh Kushwah';
 
